@@ -6,7 +6,7 @@
 
 <a href="https://buymeacoffee.com/q14six"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="200"></a>
 
-**Version `20261023.234716` · 23 October 2026 · Home Assistant 2026.9.0+**
+**Version `20261208.124900` · 8. Dezember 2026 / 8 December 2026 · Home Assistant 2026.9.0+**
 
 [Deutsch](#deutsch) · [English](#english) · [Documentation / Dokumentation](README.md)
 
@@ -15,7 +15,24 @@
 <a id="deutsch"></a>
 ## 🇩🇪 Deutsch
 
-### Recorder-Korrektur / Wartungsupdate
+### Neu in Version `20261208.124900` (8. Dezember 2026)
+
+**Erweiterte Verkehrsmittel-Unterstützung**
+
+- **Acht auswählbare Verkehrsmittelgruppen:** Bus, Fernbus, Straßenbahn, S-Bahn, U-Bahn, Regionalbahn (einschließlich schneller Regionalzüge), Fernverkehr (einschließlich Hochgeschwindigkeits- und Nachtzügen) sowie Fähren.
+- **Verkehrsmittel je Haltestelle festlegen:** Der Einrichtungsassistent bietet eine Mehrfachauswahl. Die von Transitous an einer Haltestelle gemeldeten Verkehrsarten dienen als Vorauswahl. Mindestens eine Gruppe muss ausgewählt sein.
+- **Später anpassbar:** Die Auswahl der Verkehrsarten kann in den Optionen des jeweiligen Integrationseintrags geändert werden, gemeinsam mit der Abfahrtenanzahl und dem Aktualisierungsmodus.
+- **Gezielte Fahrplanabfrage:** Die ausgewählten Verkehrsmittel werden als Modi an die Transitous/MOTIS-Abfrage übergeben. Abfahrtsdatensätze enthalten zusätzlich die Verkehrsart (`verkehrsmittel`); die Verarbeitung von Verkehrshinweisen und Streckengeometrien ist auf die unterstützten Verkehrsarten erweitert.
+- **Home-Assistant-Theme optional übernehmen:** Im visuellen Karteneditor lässt sich die Verwendung des Dashboard-Themes aktivieren. Alternativ in YAML: `use_home_assistant_theme: true`. Standardmäßig bleibt das eigenständige Kartendesign aktiv.
+- **Benutzeroberfläche und Dokumentation:** Deutsche und englische Bezeichnungen, Fehlermeldungen, Automationsbeschreibungen und die README wurden an die verkehrsmittelübergreifende Nutzung angepasst.
+
+**Kompatibilität:** Bereits konfigurierte Haltestellen ohne eigene Verkehrsmittelauswahl verwenden weiterhin Bus und Fernbus als Standard. Bestehende Dashboards bleiben grundsätzlich verwendbar; das neue Theme-Verhalten wird nur bei ausdrücklicher Aktivierung eingeschaltet.
+
+**Aktualisierung:** Über HACS aktualisieren oder die Integration manuell austauschen und anschließend Home Assistant neu starten. Die aktualisierte Dashboard-Ressource erhält über die neue Versionsnummer einen neuen Cache-Schlüssel.
+
+### Vorherige Version `20261023.234716` (23. Oktober 2026)
+
+#### Recorder-Korrektur / Wartungsupdate
 
 - Sensorattribute werden auf ein Recorder-schonendes Größenbudget begrenzt, damit keine Überschreitungen der 16-KiB-Grenze auftreten.
 - Die mitgelieferte Lovelace-Karte erhält weiterhin sämtliche Abfahrten, Folgehaltestellen und Verkehrshinweise über eine authentifizierte und entitätsberechtigte WebSocket-Abfrage der bereits zwischengespeicherten Daten.
@@ -60,7 +77,24 @@ Anschließend unter **Einstellungen → Geräte & Dienste** mindestens eine Halt
 <a id="english"></a>
 ## 🇬🇧 English
 
-### Recorder compatibility fix / maintenance update
+### New in version `20261208.124900` (8 December 2026)
+
+**Expanded transport mode support**
+
+- **Eight selectable transport groups:** Bus, coach, tram, suburban rail, subway, regional rail (including regional fast rail), long-distance rail (including high-speed and night rail), and ferry.
+- **Choose modes per stop:** The configuration flow provides multi-selection with modes reported by Transitous for the selected stop preselected. At least one group is required.
+- **Change selections later:** Transport modes can be updated in each integration entry's options along with the departure limit and polling profile.
+- **Mode-specific API requests:** Selected modes are passed to Transitous/MOTIS. Departure records now expose the transport mode (`verkehrsmittel`), and service-alert and route-geometry processing supports the expanded set of modes.
+- **Optional Home Assistant theme:** A new visual card-editor option applies the dashboard's theme; the YAML equivalent is `use_home_assistant_theme: true`. The card's own design remains the default.
+- **Interface and documentation:** German and English labels, validation errors, automation descriptions and README instructions have been updated for multimodal departures.
+
+**Compatibility:** Existing stops without a saved mode selection continue to default to bus and coach. Existing dashboard configurations remain usable; Home Assistant theme inheritance is opt-in.
+
+**Updating:** Upgrade via HACS or replace the integration manually, then restart Home Assistant. The updated frontend resource receives a new versioned cache key.
+
+### Previous version `20261023.234716` (23 October 2026)
+
+#### Recorder compatibility fix / maintenance update
 
 - Entity attributes now use a Recorder-safe byte budget, preventing the 16-KiB attribute-size warning.
 - The bundled Lovelace card still displays the complete timetable, following stops, and service notices through an authenticated, entity-authorized WebSocket read of already cached data.
